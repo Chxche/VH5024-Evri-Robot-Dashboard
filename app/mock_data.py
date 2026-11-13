@@ -56,6 +56,25 @@ MOCK_ROBOTS = [
             "parcels_handled": 8420
         }
     },
+        {
+        "robot_id": 3,
+        "serial_number": "EVR-RBT-003",
+        "robot_model": "Sorting Arm",
+        "vendor": "Flink",
+        "purpose": "Sorting",
+        "operational_status": "Active",
+        "location": {
+            "site_name": "NRC",
+            "organisation": "Evri",
+            "building_type": "Hub",
+            "postcode": "CV23 0XF"
+        },
+        "metrics": {
+            "battery_pct": 100.0,
+            "completed_jobs": 1250,
+            "parcels_handled": 8420
+        }
+    },
     {
         "robot_id": 4,
         "serial_number": "EVR-RBT-003",

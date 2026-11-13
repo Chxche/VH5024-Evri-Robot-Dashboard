@@ -1,0 +1,52 @@
+{% macro robot_card(robot) %}
+<div class="col-md-6 col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+        <!-- Card Header -->
+        <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-primary">{{ robot.serial_number }}</span>
+            {% if robot.operational_status == 'Active' %}
+            <span class="badge bg-success-subtle text-success border border-success-subtle">Active</span>
+            {% elif robot.operational_status == 'Charging' %}
+            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Charging</span>
+            {% else %}
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">{{ robot.operational_status
+                }}</span>
+            {% endif %}
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+            <h5 class="card-title mb-1">{{ robot.robot_model }}</h5>
+            <p class="text-muted small mb-3">{{ robot.vendor }} &bull; <span class="fw-semibold text-dark">{{
+                    robot.purpose }}</span></p>
+
+            <!-- Location -->
+            <div class="bg-light rounded p-2 mb-3 small">
+                <div class="fw-semibold">{{ robot.location.site_name }}</div>
+                <div class="text-muted">{{ robot.location.organisation }}, {{ robot.location.building_type }} ({{
+                    robot.location.postcode }})</div>
+            </div>
+
+            <!-- Battery Progress Bar -->
+            <div class="mb-2">
+                <div class="d-flex justify-content-between small mb-1">
+                    <span class="text-muted">Battery Charge</span>
+                    <span class="fw-bold">{{ robot.metrics.battery_pct }}%</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                    {% set bar_color = 'bg-success' if robot.metrics.battery_pct >= 70 else ('bg-warning' if
+                    robot.metrics.battery_pct >= 30 else 'bg-danger') %}
+                    <div class="progress-bar {{ bar_color }}" role="progressbar"
+                        style="width: {{ robot.metrics.battery_pct }}%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Footer-->
+        <div class="card-footer bg-white border-top-0 pb-3 pt-0 d-flex justify-content-between text-muted small">
+            <span><strong>{{ "{:,}".format(robot.metrics.parcels_handled) }}</strong> parcels</span>
+            <span><strong>{{ robot.metrics.completed_jobs }}</strong> Jobs</span>
+        </div>
+    </div>
+</div>
+{% endmacro %}
