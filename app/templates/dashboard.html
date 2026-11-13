@@ -1,9 +1,23 @@
 {% extends "base.html" %}
+{% from "components/kpi_card.html" import kpi_card %}
 
 {% block title %}Overview | Evri Robotics Fleet{% endblock %}
 
 {% block content %}
-<div class="p-4 bg-white rounded shadow-sm">
-    <h1 class="h3 mb-2">Robotics Fleet Overview</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Robot Fleet Overview</h1>
+        <p class="text-muted mb-0">Evri Innovation Team autonomous trials Statistics.</p>
+    </div>
+    <a href="/robots" class="btn btn-primary">View Full Catalogue</a>
+</div>
+
+<!-- Macro KPI Card -->
+<div class="row g-3">
+    {{ kpi_card("Total Fleet", kpis.total_robots, "Registered units") }}
+    {{ kpi_card("Fleet Availability", kpis.availability_pct ~ "%", kpis.active_count ~ " of " ~ kpis.total_robots ~ "
+    active") }}
+    {{ kpi_card("Parcels Handled", "{:,}".format(kpis.total_parcels), "Cumulative trial volume") }}
+    {{ kpi_card("Jobs Completed", "{:,}".format(kpis.total_completed_jobs), "Total number") }}
 </div>
 {% endblock %}

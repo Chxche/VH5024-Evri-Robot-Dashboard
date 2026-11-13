@@ -1,0 +1,11 @@
+{% macro kpi_card(title, value, subtitle) %}
+<div class="col-md-3">
+    <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+            <h6 class="text-muted text-uppercase small fw-bold">{{ title }}</h6>
+            <h2 class="display-6 fw-bold mb-0">{{ value }}</h2>
+            <small class="text-muted">{{ subtitle }}</small>
+        </div>
+    </div>
+</div>
+{% endmacro %}
