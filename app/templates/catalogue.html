@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "components/robot_card.html" import robot_card %}
+
+{% block title %}Fleet Catalogue | Evri Robotics{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-1">Robotics Fleet Catalogue</h1>
+        <p class="text-muted mb-0">Robots across the network.</p>
+    </div>
+
+    <!-- Fleet summary snippet -->
+    <div class="d-flex gap-3 bg-white px-3 py-2 rounded shadow-sm small">
+        <div><span class="text-muted">Total:</span> <strong>{{ kpis.total_robots }}</strong></div>
+        <div class="vr"></div>
+        <div><span class="text-muted">Active:</span> <strong class="text-success">{{ kpis.active_count }}</strong></div>
+        <div class="vr"></div>
+        <div><span class="text-muted">Avg Battery:</span> <strong class="text-primary">{{ kpis.avg_battery }}%</strong>
+        </div>
+    </div>
+</div>
+
+<!-- Macro Robot Card Grid -->
+<div class="row g-3">
+    {% for robot in robots %}
+    {{ robot_card(robot) }}
+    {% endfor %}
+</div>
+{% endblock %}
