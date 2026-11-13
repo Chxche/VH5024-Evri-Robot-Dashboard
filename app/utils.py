@@ -26,3 +26,19 @@ def calculate_fleet_kpis(robots):
         "total_parcels": total_parcels,
         "total_completed_jobs": total_completed_jobs
     }
+
+def filter_robots(robots, purpose="", organisation="", building_type="", status=""):
+    #Filters the list of robot dictionaries based on multiple criteria.
+
+    results = robots
+
+    if purpose:
+        results = [r for r in results if r["purpose"] == purpose]
+    if organisation:
+        results = [r for r in results if r["location"]["organisation"] == organisation]
+    if building_type:
+        results = [r for r in results if r["location"]["building_type"] == building_type]
+    if status:
+        results = [r for r in results if r["operational_status"] == status]
+
+    return results
