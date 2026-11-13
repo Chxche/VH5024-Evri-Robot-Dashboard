@@ -77,14 +77,14 @@ MOCK_ROBOTS = [
     },
     {
         "robot_id": 4,
-        "serial_number": "EVR-RBT-003",
+        "serial_number": "EVR-RBT-004",
         "robot_model": "Trailer Filling",
         "vendor": "LogiBot",
         "purpose": "Loading",
         "operational_status": "Maintenance",
         "location": {
             "site_name": "Barnsley Hub",
-            "organisation": "EVRI",
+            "organisation": "Evri",
             "building_type": "Hub",
             "postcode": "S740FN"
         },

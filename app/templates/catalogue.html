@@ -21,6 +21,60 @@
     </div>
 </div>
 
+<!-- Multi-Criteria Filter Bar -->
+<form method="GET" action="/robots" class="card border-0 shadow-sm p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted mb-1">Organisation</label>
+            <select name="organisation" class="form-select form-select-sm">
+                <option value="">All Organisations</option>
+                <option value="Evri" {% if selected_org=='Evri' %}selected{% endif %}>Evri</option>
+                <option value="DHL" {% if selected_org=='DHL' %}selected{% endif %}>DHL</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-bold text-muted mb-1">Site Type</label>
+            <select name="building_type" class="form-select form-select-sm">
+                <option value="">All Sites</option>
+                <option value="DU" {% if selected_building=='DU' %}selected{% endif %}>Delivery Unit (DU)</option>
+                <option value="Hub" {% if selected_building=='Hub' %}selected{% endif %}>Hub</option>
+                <option value="Depot" {% if selected_building=='Depot' %}selected{% endif %}>Depot</option>
+                <option value="Office" {% if selected_building=='Office' %}selected{% endif %}>Office</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted mb-1">Operational Purpose</label>
+            <select name="purpose" class="form-select form-select-sm">
+                <option value="">All Purposes</option>
+                <option value="Lastmile" {% if selected_purpose=='Lastmile' %}selected{% endif %}>Last-mile Delivery
+                </option>
+                <option value="Sorting" {% if selected_purpose=='Sorting' %}selected{% endif %}>Automated Sorting
+                </option>
+                <option value="Transport" {% if selected_purpose=='Transport' %}selected{% endif %}>Internal
+                    Transport</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label class="form-label small fw-bold text-muted mb-1">Status</label>
+            <select name="status" class="form-select form-select-sm">
+                <option value="">All Statuses</option>
+                <option value="Active" {% if selected_status=='Active' %}selected{% endif %}>Active</option>
+                <option value="Charging" {% if selected_status=='Charging' %}selected{% endif %}>Charging</option>
+                <option value="Maintenance" {% if selected_status=='Maintenance' %}selected{% endif %}>Maintenance
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Filter</button>
+            <a href="/robots" class="btn btn-outline-secondary btn-sm">Reset</a>
+        </div>
+    </div>
+</form>
+
 <!-- Macro Robot Card Grid -->
 <div class="row g-3">
     {% for robot in robots %}
