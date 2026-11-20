@@ -1,0 +1,80 @@
+{% macro robot_modal(robot) %}
+
+<div id="robotModal-{{robot.robot_id}}" aria-hidden="true" tabindex="-1" class="modal fade">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{robot.robot_model}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <span class="badge bg-warning text-dark">
+                        {{ robot.operational_status }}
+                    </span>
+                    <span class="text-muted ms-2">
+                        {{ robot.vendor }} · {{ robot.purpose }}
+                    </span>
+                </div>
+
+                <h6>Performance Metrics</h6>
+
+                <div class="row text-center mb-4">
+                    <div class="col-4">
+                        <h4>{{ robot.metrics.battery_pct }}%</h4>
+                        <small class="text-muted">Battery</small>
+                    </div>
+                    <div class="col-4">
+                        <h4>{{ robot.metrics.completed_jobs }}</h4>
+                        <small class="text-muted">Jobs Completed</small>
+                    </div>
+                    <div class="col-4">
+                        <h4>{{ robot.metrics.parcels_handled }}</h4>
+                        <small class="text-muted">Parcels Handled</small>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h6>Robot Information</h6>
+
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <small class="text-muted">Robot ID</small>
+                        <p>{{ robot.robot_id }}</p>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Robot Model</small>
+                        <p>{{ robot.robot_model }}</p>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Vendor</small>
+                        <p>{{ robot.vendor }}</p>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Purpose</small>
+                        <p>{{ robot.purpose }}</p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h6>Location</h6>
+
+                <p class="mb-1">
+                    <strong>{{ robot.location.site_name }}</strong>
+                </p>
+                <p class="text-muted mb-1">
+                    {{ robot.location.organisation }}
+                </p>
+                <p class="mb-0">
+                    {{ robot.location.building_type }} ·
+                    {{ robot.location.postcode }}
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endmacro %}

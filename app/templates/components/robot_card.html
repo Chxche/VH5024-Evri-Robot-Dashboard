@@ -1,9 +1,11 @@
 {% macro robot_card(robot) %}
+
 <div class="col-md-6 col-lg-4">
-    <div class="card border-0 shadow-sm h-100">
+    <div class="card robot-card border-0 shadow-sm h-100">
         <!-- Card Header -->
         <div class="card-header bg-white border-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
-            <span class="fw-bold text-primary">{{ robot.serial_number }}</span>
+            <a data-bs-toggle="modal" data-bs-target="#robotModal-{{ robot.robot_id }}"
+                class="fw-bold text-primary stretched-link">{{ robot.serial_number }}</a>
             {% if robot.operational_status == 'Active' %}
             <span class="badge bg-success-subtle text-success border border-success-subtle">Active</span>
             {% elif robot.operational_status == 'Charging' %}

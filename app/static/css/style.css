@@ -1,0 +1,4 @@
+.robot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 1 ease
+}

@@ -7,8 +7,8 @@ def calculate_fleet_kpis(robots):
             "total_robots": 0,
             "active_count": 0,
             "availability_pct": 0.0,
-            "avg_battery": 0.0,
-            "total_parcels": 0
+            "total_parcels": 0,
+            "total_completed_jobs": 0
         }
 
     active_count = sum(1 for r in robots if r["operational_status"] == "Active")  # Counts the number of active robots
@@ -24,7 +24,7 @@ def calculate_fleet_kpis(robots):
         "active_count": active_count,
         "availability_pct": availability_pct,
         "total_parcels": total_parcels,
-        "total_completed_jobs": total_completed_jobs
+        "total_completed_jobs": total_completed_jobs,
     }
 
 def filter_robots(robots, purpose="", organisation="", building_type="", status=""):
