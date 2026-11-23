@@ -15,9 +15,9 @@ def calculate_fleet_kpis(robots):
 
     availability_pct = round((active_count / total_robots) * 100, 1) # Calculates the percentage of active robots
 
-    total_parcels = sum(r["metrics"]["parcels_handled"] for r in robots) # Calculates the total number of parcels that have been handled
+    total_parcels = sum(r["parcels_handled"] for r in robots) # Calculates the total number of parcels that have been handled
     
-    total_completed_jobs = sum(r["metrics"]["completed_jobs"] for r in robots) # Calulcates the total number of jobs completed
+    total_completed_jobs = sum(r["completed_jobs"] for r in robots) # Calulcates the total number of jobs completed
 
     return {
         "total_robots": total_robots,
@@ -27,18 +27,3 @@ def calculate_fleet_kpis(robots):
         "total_completed_jobs": total_completed_jobs,
     }
 
-def filter_robots(robots, purpose="", organisation="", building_type="", status=""):
-    #Filters the list of robot dictionaries based on multiple criteria.
-
-    results = robots
-
-    if purpose:
-        results = [r for r in results if r["purpose"] == purpose]
-    if organisation:
-        results = [r for r in results if r["location"]["organisation"] == organisation]
-    if building_type:
-        results = [r for r in results if r["location"]["building_type"] == building_type]
-    if status:
-        results = [r for r in results if r["operational_status"] == status]
-
-    return results
