@@ -1,6 +1,9 @@
-from flask import Blueprint, render_template, request
-from app.db import get_robots, get_maintenance_logs_by_robot
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot
 from app.utils import calculate_fleet_kpis
+from app.forms import RobotForm
+
+import sqlite3
 
 main_bp = Blueprint('main', __name__)
 
@@ -31,3 +34,33 @@ def catalogue():
         selected_building=building_type,
         selected_status=status
     )
+
+@main_bp.route('/maintenance/<int:log_id>/resolve', methods=['POST'])
+def resolve_log(log_id):
+    resolve_maintenance_log(log_id)
+
+    return redirect(url_for('main.catalogue'))
+
+@main_bp.route('/robots/new', methods=['GET', 'POST'])
+def new_robot():
+    form = RobotForm()
+    locations = get_locations()
+    form.location_id.choices = []
+
+    for location in locations:
+        form.location_id.choices.append((location["location_id"], f"{location['site_name']} ({location['organisation']})"))
+
+    if form.validate_on_submit():
+        try:
+            add_robot(form.robot_model.data, form.vendor.data, form.purpose.data, form.serial_number.data, form.location_id.data, form.operational_status.data)
+            flash(f"Robot {form.serial_number.data} Registered.", "success")
+            return redirect(url_for("main.catalogue"))
+        except sqlite3.IntegrityError:
+            flash("A robot with that serial number already exists.", "danger")
+    return render_template('add_robot.html', form=form)
+    
+@main_bp.route('/robots/<int:robot_id>/delete', methods=['POST'])
+def remove_robot(robot_id):
+    delete_robot(robot_id)
+    flash("Robot deleted.", "warning")
+    return redirect(url_for('main.catalogue'))

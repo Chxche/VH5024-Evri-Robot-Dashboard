@@ -16,6 +16,8 @@
         <div><span class="text-muted">Total:</span> <strong>{{ kpis.total_robots }}</strong></div>
         <div class="vr"></div>
         <div><span class="text-muted">Active:</span> <strong class="text-success">{{ kpis.active_count }}</strong></div>
+        <div class="vr"></div>
+        <div><a href="{{ url_for('main.new_robot') }}" class="btn btn-primary btn-sm">Add Robot</a></div>
     </div>
 </div>
 

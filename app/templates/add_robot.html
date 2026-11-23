@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card border-0 shadow-sm p-4">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        {{ form.robot_model.label(class="form-label fw-bold small") }}
+        {{ form.robot_model(class="form-control") }}
+
+        {{ form.vendor.label(class="form-label fw-bold small") }}
+        {{ form.vendor(class="form-control") }}
+
+        {{ form.serial_number.label(class="form-label fw-bold small") }}
+        {{ form.serial_number(class="form-control") }}
+
+        {{ form.purpose.label(class="form-label fw-bold small")}}
+        {{ form.purpose(class="form-select") }}
+
+        {{ form.operational_status.label(class="form-label fw-bold small")}}
+        {{ form.operational_status(class="form-select") }}
+
+        {{ form.location_id.label(class="form-label fw-bold small")}}
+        {{ form.location_id(class="form-select") }}
+
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="/robots" class="btn btn-outline-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}
