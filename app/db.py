@@ -149,12 +149,10 @@ def add_robot(robot_model, vendor, purpose, serial_number, location_id, operatio
 def delete_robot(robot_id):
     conn = get_db_connection()
     try:
-        query = """
-            DELETE FROM maintenance_logs WHERE robot_id = ?
-            DELETE FROM operational_metrics WHERE robot_id = ?
-            DELETE FROM robots WHERE robot_id = ?
-            VALUES (?)
-        """
+
+        conn.execute("DELETE FROM maintenance_logs WHERE robot_id = ?", (robot_id,))
+        conn.execute("DELETE FROM operational_metrics WHERE robot_id = ?", (robot_id,))
+        conn.execute("DELETE FROM robots WHERE robot_id = ?", (robot_id,))
         conn.commit()
     finally:
         conn.close()
