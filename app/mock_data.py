@@ -57,7 +57,7 @@ MOCK_ROBOTS = [
         }
     },
         {
-        "robot_id": 3,
+        "robot_id": 4,
         "serial_number": "EVR-RBT-003",
         "robot_model": "Sorting Arm",
         "vendor": "Flink",
@@ -76,7 +76,7 @@ MOCK_ROBOTS = [
         }
     },
     {
-        "robot_id": 4,
+        "robot_id": 5,
         "serial_number": "EVR-RBT-004",
         "robot_model": "Trailer Filling",
         "vendor": "LogiBot",

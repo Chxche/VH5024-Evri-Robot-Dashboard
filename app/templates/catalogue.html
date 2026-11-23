@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "components/robot_card.html" import robot_card %}
+{% from "components/robot_modal.html" import robot_modal %}
 
 {% block title %}Fleet Catalogue | Evri Robotics{% endblock %}
 
@@ -15,9 +16,6 @@
         <div><span class="text-muted">Total:</span> <strong>{{ kpis.total_robots }}</strong></div>
         <div class="vr"></div>
         <div><span class="text-muted">Active:</span> <strong class="text-success">{{ kpis.active_count }}</strong></div>
-        <div class="vr"></div>
-        <div><span class="text-muted">Avg Battery:</span> <strong class="text-primary">{{ kpis.avg_battery }}%</strong>
-        </div>
     </div>
 </div>
 
@@ -81,4 +79,7 @@
     {{ robot_card(robot) }}
     {% endfor %}
 </div>
+{% for robot in robots %}
+{{ robot_modal(robot) }}
+{% endfor %}
 {% endblock %}
