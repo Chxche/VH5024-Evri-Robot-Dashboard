@@ -1,4 +1,4 @@
-{% macro robot_modal(robot) %}
+{% macro robot_modal(robot, logs) %}
 
 <div id="robotModal-{{robot.robot_id}}" aria-hidden="true" tabindex="-1" class="modal fade">
     <div class="modal-dialog modal-dialog-centered">
@@ -21,15 +21,15 @@
 
                 <div class="row text-center mb-4">
                     <div class="col-4">
-                        <h4>{{ robot.metrics.battery_pct }}%</h4>
+                        <h4>{{ robot.battery_pct }}%</h4>
                         <small class="text-muted">Battery</small>
                     </div>
                     <div class="col-4">
-                        <h4>{{ robot.metrics.completed_jobs }}</h4>
+                        <h4>{{ robot.completed_jobs }}</h4>
                         <small class="text-muted">Jobs Completed</small>
                     </div>
                     <div class="col-4">
-                        <h4>{{ robot.metrics.parcels_handled }}</h4>
+                        <h4>{{ robot.parcels_handled }}</h4>
                         <small class="text-muted">Parcels Handled</small>
                     </div>
                 </div>
@@ -62,19 +62,42 @@
                 <h6>Location</h6>
 
                 <p class="mb-1">
-                    <strong>{{ robot.location.site_name }}</strong>
+                    <strong>{{ robot.site_name }}</strong>
                 </p>
                 <p class="text-muted mb-1">
-                    {{ robot.location.organisation }}
+                    {{ robot.organisation }}
                 </p>
-                <p class="mb-0">
-                    {{ robot.location.building_type }} ·
-                    {{ robot.location.postcode }}
+                <p class="">
+                    {{ robot.building_type }} ·
+                    {{ robot.postcode }}
                 </p>
 
+                <div class="">
+                    <hr>
+                    </hr>
+                    <h6>Maintenance Logs</h6>
+
+                    {% for log in logs %}
+                    <div class="bg-light rounded p-2 mb-2 small">
+                        <p class="d-flex justify-content-between align-items-center mb-1 fw-semibold">{{log.issue_type}}
+                        </p>
+                        <p class="mb-1">{{log.description}}</p>
+                        <small class="text-muted">{{log.reported_by}} · {{log.created_at}}</small>
+
+                        {% if log.resolved %}
+                        <span class="badge bg-success">Resolved</span>
+                        {% else %}
+                        <span class="badge bg-danger">Open</span>
+                        {% endif %}
+
+
+                    </div>
+                    {% else %}
+                    <span> No Maintenance logs recorded for this robot. </span>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </div>
-</div>
 </div>
 {% endmacro %}

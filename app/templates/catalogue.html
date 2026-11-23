@@ -80,6 +80,6 @@
     {% endfor %}
 </div>
 {% for robot in robots %}
-{{ robot_modal(robot) }}
+{{ robot_modal(robot, logs_by_robot.get(robot.robot_id, [])) }}
 {% endfor %}
 {% endblock %}
