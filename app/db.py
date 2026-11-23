@@ -1,7 +1,7 @@
 import sqlite3
 
 def get_db_connection():
-    conn = sqlite3.connect("evri_robots.db")
+    conn = sqlite3.connect("evri_robots.db", timeout=10)
     conn.row_factory =sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
@@ -108,3 +108,53 @@ def resolve_maintenance_log(log_id):
     conn.execute(query, (log_id,)).fetchone()
     conn.commit()
     conn.close()
+
+def get_locations():
+    conn = get_db_connection()
+    
+    query = """
+        SELECT location_id, site_name, organisation FROM locations ORDER BY site_name ASC
+    """
+
+    rows = conn.execute(query).fetchall()
+    conn.close()
+
+    return rows
+
+def add_robot(robot_model, vendor, purpose, serial_number, location_id, operational_status):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        query = """
+            INSERT INTO robots (robot_model, vendor, purpose, serial_number, location_id, operational_status) 
+            VALUES (?, ?, ?, ?, ?, ?)
+        """
+
+        cursor.execute(query, (robot_model, vendor, purpose, serial_number, location_id, operational_status))
+
+        new_robot_id = cursor.lastrowid
+
+        query = """
+            INSERT INTO operational_metrics (robot_id, battery_pct, completed_jobs, parcels_handled, current_payload_kg, runtime_hours) 
+            VALUES (?, ?, ?, ?, ?, ?)
+        """
+        cursor.execute(query, (new_robot_id, 100.0, 0, 0, 0.0, 0.0))
+
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def delete_robot(robot_id):
+    conn = get_db_connection()
+    try:
+        query = """
+            DELETE FROM maintenance_logs WHERE robot_id = ?
+            DELETE FROM operational_metrics WHERE robot_id = ?
+            DELETE FROM robots WHERE robot_id = ?
+            VALUES (?)
+        """
+        conn.commit()
+    finally:
+        conn.close()
