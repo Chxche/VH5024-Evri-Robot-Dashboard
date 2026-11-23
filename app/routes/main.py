@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request
-from app.db import get_robots, get_maintenance_logs_by_robot
+from flask import Blueprint, render_template, request, redirect, url_for
+from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log
 from app.utils import calculate_fleet_kpis
 
 main_bp = Blueprint('main', __name__)
@@ -31,3 +31,9 @@ def catalogue():
         selected_building=building_type,
         selected_status=status
     )
+
+@main_bp.route('/maintenance/<int:log_id>/resolve', methods=['POST'])
+def resolve_log(log_id):
+    resolve_maintenance_log(log_id)
+
+    return redirect(url_for('main.catalogue'))

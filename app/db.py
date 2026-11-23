@@ -97,3 +97,14 @@ def get_maintenance_logs_by_robot():
         logs_by_robot[robot_id].append(log)
 
     return logs_by_robot
+
+def resolve_maintenance_log(log_id):
+    conn = get_db_connection()
+
+    query = """
+        UPDATE maintenance_logs SET resolved = 1 WHERE log_id = ?
+    
+    """
+    conn.execute(query, (log_id,)).fetchone()
+    conn.commit()
+    conn.close()
