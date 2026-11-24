@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
-from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot
-from app.utils import calculate_fleet_kpis
+from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot, get_fleet_kpis
 from app.forms import RobotForm
 
 import sqlite3
@@ -9,8 +8,7 @@ main_bp = Blueprint('main', __name__)
 
 @main_bp.route('/')
 def index():
-    robots = get_robots()
-    kpis = calculate_fleet_kpis(robots)
+    kpis = get_fleet_kpis()
     return render_template('dashboard.html', kpis=kpis)
 
 @main_bp.route('/robots')
@@ -21,7 +19,7 @@ def catalogue():
     status = request.args.get('status', '')
 
     robots = get_robots(purpose=purpose, organisation=organisation, building_type=building_type, status=status)
-    kpis = calculate_fleet_kpis(robots)
+    kpis = get_fleet_kpis()
     logs_by_robot = get_maintenance_logs_by_robot()
 
     return render_template(
