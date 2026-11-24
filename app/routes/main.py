@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
 from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot
 from app.utils import calculate_fleet_kpis
 from app.forms import RobotForm
@@ -38,7 +38,7 @@ def catalogue():
 @main_bp.route('/maintenance/<int:log_id>/resolve', methods=['POST'])
 def resolve_log(log_id):
     resolve_maintenance_log(log_id)
-
+    current_app.logger.info(f"Maintenance log {log_id} marked as resolved")
     return redirect(url_for('main.catalogue'))
 
 @main_bp.route('/robots/new', methods=['GET', 'POST'])
@@ -53,14 +53,17 @@ def new_robot():
     if form.validate_on_submit():
         try:
             add_robot(form.robot_model.data, form.vendor.data, form.purpose.data, form.serial_number.data, form.location_id.data, form.operational_status.data)
+            current_app.logger.info(f"Registered new robot: {form.serial_number.data}")
             flash(f"Robot {form.serial_number.data} Registered.", "success")
             return redirect(url_for("main.catalogue"))
         except sqlite3.IntegrityError:
+            current_app.logger.warning(f"Duplicate serial number rejected: {form.serial_number.data}")
             flash("A robot with that serial number already exists.", "danger")
     return render_template('add_robot.html', form=form)
     
 @main_bp.route('/robots/<int:robot_id>/delete', methods=['POST'])
 def remove_robot(robot_id):
     delete_robot(robot_id)
+    current_app.logger.info(f"Deleted robot ID {robot_id}")
     flash("Robot deleted.", "warning")
     return redirect(url_for('main.catalogue'))

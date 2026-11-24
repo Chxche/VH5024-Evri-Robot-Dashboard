@@ -2,3 +2,8 @@
     transform: translateY(-4px);
     box-shadow: 1 ease
 }
+
+
+.bi-robot {
+    font-size: 10rem;
+}
