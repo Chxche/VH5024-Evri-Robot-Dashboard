@@ -1,7 +1,9 @@
 import sqlite3
 
+DB_PATH = "evri_robots.db"
+
 def get_db_connection():
-    conn = sqlite3.connect("evri_robots.db", timeout=10)
+    conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory =sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn

@@ -11,7 +11,7 @@ class RobotForm(FlaskForm):
     vendor  = StringField("Vendor", validators=[DataRequired()])
     serial_number  = StringField("Serial Number", validators=[DataRequired(), Length(max=11)])
 
-    purpose = SelectField("Purpose", choices=[("Lastmile", "LastMile"), ("Sorting", "Sorting"), ("Transport", "Transport")], validators=[DataRequired()])
+    purpose = SelectField("Purpose", choices=[("LastMile", "LastMile"), ("Sorting", "Sorting"), ("Transport", "Transport"), ("Cleaning", "Cleaning")], validators=[DataRequired()])
     operational_status = SelectField("operational_status", choices=[("Active", "Active"), ("Charging", "Charging"), ("Maintenance", "Maintenance")], validators=[DataRequired()])
     location_id = SelectField("operational_status", coerce=int, validators=[DataRequired()])
 

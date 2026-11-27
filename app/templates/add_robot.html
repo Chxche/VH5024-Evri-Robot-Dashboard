@@ -24,7 +24,7 @@
         {{ form.location_id(class="form-select") }}
 
         {{ form.submit(class="btn btn-primary") }}
-        <a href="/robots" class="btn btn-outline-secondary">Cancel</a>
+        <a href="{{ url_for('main.catalogue') }}" class="btn btn-outline-secondary">Cancel</a>
 
     </form>
 

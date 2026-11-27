@@ -6,12 +6,12 @@ import sqlite3
 
 main_bp = Blueprint('main', __name__)
 
-@main_bp.route('/')
-def index():
+@main_bp.route('/dashboard')
+def dashboard():
     kpis = get_fleet_kpis()
     return render_template('dashboard.html', kpis=kpis)
 
-@main_bp.route('/robots')
+@main_bp.route('/')
 def catalogue():
     purpose = request.args.get('purpose', '')
     organisation = request.args.get('organisation', '')

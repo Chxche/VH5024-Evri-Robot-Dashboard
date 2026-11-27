@@ -22,7 +22,7 @@
 </div>
 
 <!-- Multi-Criteria Filter Bar -->
-<form method="GET" action="/robots" class="card border-0 shadow-sm p-3 mb-4">
+<form method="GET" action="{{ url_for('main.catalogue') }}" class="card border-0 shadow-sm p-3 mb-4">
     <div class="row g-2 align-items-end">
         <div class="col-md-3">
             <label class="form-label small fw-bold text-muted mb-1">Organisation</label>
@@ -70,7 +70,7 @@
 
         <div class="col-md-2 d-flex gap-2">
             <button type="submit" class="btn btn-primary btn-sm w-100">Filter</button>
-            <a href="/robots" class="btn btn-outline-secondary btn-sm">Reset</a>
+            <a href="{{ url_for('main.catalogue') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
         </div>
     </div>
 </form>
