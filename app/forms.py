@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 
-from wtforms import StringField, SelectField, SubmitField
+from wtforms import StringField, SelectField, SubmitField, PasswordField 
 
 from wtforms.validators import DataRequired, Length
 
@@ -16,3 +16,8 @@ class RobotForm(FlaskForm):
     location_id = SelectField("operational_status", coerce=int, validators=[DataRequired()])
 
     submit = SubmitField("Register Robot")
+
+class LoginForm(FlaskForm):
+    username = StringField("Username", validators=[DataRequired()])
+    password  = PasswordField("Password", validators=[DataRequired()])
+    submit = SubmitField("Log in")

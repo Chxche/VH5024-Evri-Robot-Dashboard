@@ -1,17 +1,20 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app
-from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot, get_fleet_kpis
-from app.forms import RobotForm
-
+from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app, session
+from app.db import get_robots, get_maintenance_logs_by_robot, resolve_maintenance_log, get_locations, add_robot, delete_robot, get_fleet_kpis, get_user_by_username
+from app.forms import RobotForm, LoginForm
+from app.auth import login_required, admin_required
+from werkzeug.security import check_password_hash
 import sqlite3
 
 main_bp = Blueprint('main', __name__)
 
 @main_bp.route('/dashboard')
+@login_required
 def dashboard():
     kpis = get_fleet_kpis()
     return render_template('dashboard.html', kpis=kpis)
 
 @main_bp.route('/')
+@login_required
 def catalogue():
     purpose = request.args.get('purpose', '')
     organisation = request.args.get('organisation', '')
@@ -34,12 +37,14 @@ def catalogue():
     )
 
 @main_bp.route('/maintenance/<int:log_id>/resolve', methods=['POST'])
+@admin_required
 def resolve_log(log_id):
     resolve_maintenance_log(log_id)
     current_app.logger.info(f"Maintenance log {log_id} marked as resolved")
     return redirect(url_for('main.catalogue'))
 
 @main_bp.route('/robots/new', methods=['GET', 'POST'])
+@admin_required
 def new_robot():
     form = RobotForm()
     locations = get_locations()
@@ -60,8 +65,34 @@ def new_robot():
     return render_template('add_robot.html', form=form)
     
 @main_bp.route('/robots/<int:robot_id>/delete', methods=['POST'])
+@admin_required
 def remove_robot(robot_id):
     delete_robot(robot_id)
     current_app.logger.info(f"Deleted robot ID {robot_id}")
     flash("Robot deleted.", "warning")
     return redirect(url_for('main.catalogue'))
+
+@main_bp.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = get_user_by_username(form.username.data)
+        if user and check_password_hash(user["password_hash"], form.password.data):
+            session["user_id"] = user["user_id"]
+            session["username"] = user["username"]
+            session["role"] = user["role"]
+
+            current_app.logger.info(f"User '{user['username']}' ({user['role']}) logged in")
+            flash("Successful login", "success")
+            return redirect(url_for("main.catalogue"))
+        else:
+            current_app.logger.warning(f"Failed login attempt for username: {form.username.data}")
+            flash("Invalid username or password", "danger")
+
+    return render_template("login.html", form=form)
+
+@main_bp.route('/logout')
+def logout():
+    session.clear()
+    flash("You have been logged out.", "info")
+    return redirect(url_for("main.login"))

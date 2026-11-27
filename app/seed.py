@@ -1,4 +1,6 @@
 from app.db import init_db, get_db_connection
+from werkzeug.security import generate_password_hash
+
 def seed_db():
     init_db()
     conn = get_db_connection()
@@ -69,11 +71,19 @@ def seed_db():
         (4, "L. Chen", "Mechanical", "Lubricated primary gripper joint during routine check.", 1, "2026-11-15 13:50:00"),
         (11, "M. Taylor", "Sensor", "Recalibrated obstacle avoidance sensor after firmware update.", 1, "2026-11-17 15:40:00")
     ]
+
     conn.executemany(
         "INSERT INTO maintenance_logs (robot_id, reported_by, issue_type, description, resolved, created_at) VALUES (?, ?, ?, ?, ?, ?)",
         maintenance_logs
     )
 
+    users = [
+        ("admin", generate_password_hash("admin123"), "admin"),
+        ("viewer", generate_password_hash("viewer123"), "viewer")
+    ]
+
+    conn.executemany(
+        "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)", users)
     conn.commit()
     conn.close()
     print("Database seeded successfully.")

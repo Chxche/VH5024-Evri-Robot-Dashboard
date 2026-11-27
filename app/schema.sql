@@ -39,3 +39,10 @@ CREATE TABLE IF NOT EXISTS operational_metrics (
     last_updated TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (robot_id) REFERENCES robots(robot_id)
 );
+
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'viewer'
+);

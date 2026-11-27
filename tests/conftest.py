@@ -15,3 +15,13 @@ def client(tmp_path, monkeypatch):
     app.config["TESTING"] = True
     app.config["WTF_CSRF_ENABLED"] = False
     return app.test_client()
+
+@pytest.fixture
+def admin_client(client):
+    client.post("/login", data={"username": "admin", "password":"admin123"})
+    return client
+
+@pytest.fixture
+def viewer_client(client):
+    client.post("/login", data={"username": "viewer", "password":"viewer123"})
+    return client
