@@ -59,6 +59,6 @@ Open http://127.0.0.1:5000 in your browser to view the project.
 
 5. To run the automated testing:
 ```bash
-pytest -v
+python -m pytest -v
 
 ```
