@@ -30,7 +30,7 @@ https://vh5024-evri-robot-dashboard.onrender.com/login
 ## Installation:
 1. Clone the Repository and navigate into the project directory
 ```bash
-git clone
+git clone https://github.com/Chxche/VH5024-Evri-Robot-Dashboard.git
 cd evri_robot_dashboard
 ```
 
